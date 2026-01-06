@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaja Tweaks - Ultimate PC Optimizer Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #0d1b2a 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.1;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ffcc, #ffd700);
+            animation: float 20s infinite;
+        }
+
+        .bg-circle:nth-child(1) { width: 400px; height: 400px; top: 10%; left: 10%; animation-delay: 0s; }
+        .bg-circle:nth-child(2) { width: 300px; height: 300px; top: 60%; left: 70%; animation-delay: 5s; }
+        .bg-circle:nth-child(3) { width: 500px; height: 500px; top: 40%; left: 40%; animation-delay: 10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            z-index: 10;
+            padding: 20px 0;
+            background: rgba(27, 38, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00ffcc;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 60px;
+            animation: float-dog 3s ease-in-out infinite;
+        }
+
+        @keyframes float-dog {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .brand-name {
+            font-size: 36px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00ffcc, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(0, 255, 204, 0.1);
+            color: #00ffcc;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00ffcc, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 255, 204, 0.6)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1)); }
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: #ffd700;
+            margin-bottom: 40px;
+        }
+
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-feature {
+            font-size: 18px;
+            color: #cccccc;
+        }
+
+        .hero-feature strong {
+            color: #00ffcc;
+        }
+
+        /* Products Section */
+        .products {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            color: #00ffcc;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: rgba(27, 38, 59, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            border: 3px solid;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-card.basic {
+            border-color: #6c757d;
+        }
+
+        .product-card.pro {
+            border-color: #ffd700;
+            border-width: 4px;
+        }
+
+        .product-card.ultimate {
+            border-color: #9d4edd;
+            border-width: 5px;
+            box-shadow: 0 0 40px rgba(157, 78, 221, 0.3);
+        }
+
+        .product-tier {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tier-emoji {
+            font-size: 48px;
+        }
+
+        .tier-name {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .product-card.basic .tier-name { color: #6c757d; }
+        .product-card.pro .tier-name { color: #ffd700; }
+        .product-card.ultimate .tier-name { color: #9d4edd; }
+
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ffd700, #ff6b35);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            z-index: 2;
+        }
+
+        .product-price {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 30px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card.basic .product-price { color: #6c757d; }
+        .product-card.pro .product-price { color: #ffd700; }
+        .product-card.ultimate .product-price { color: #9d4edd; }
+
+        .price-period {
+            font-size: 18px;
+            color: #888888;
+        }
+
+        .product-description {
+            color: #cccccc;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .product-features li::before {
+            content: '✓ ';
+            color: #00ff00;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .buy-button {
+            width: 100%;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card.basic .buy-button {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: #ffffff;
+        }
+
+        .product-card.pro .buy-button {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000000;
+        }
+
+        .product-card.ultimate .buy-button {
+            background: linear-gradient(135deg, #9d4edd, #c77dff);
+            color: #ffffff;
+        }
+
+        .buy-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Features Section */
+        .features-section {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 80px 20px;
+            background: rgba(27, 38, 59, 0.95);
+            border-radius: 20px;
+            border: 2px solid #00ffcc;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 24px;
+            color: #00ffcc;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 20px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: rgba(27, 38, 59, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 255, 204, 0.3);
+        }
+
+        .testimonial-text {
+            color: #cccccc;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            font-size: 40px;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            color: #00ffcc;
+            font-weight: bold;
+        }
+
+        .author-tier {
+            color: #888888;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 1;
+            background: rgba(13, 27, 42, 0.95);
+            padding: 60px 20px 30px;
+            margin-top: 100px;
+            border-top: 2px solid #00ffcc;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand {
+            font-size: 36px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00ffcc, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .footer-tagline {
+            color: #ffd700;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #00ffcc;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffd700;
+        }
+
+        .copyright {
+            color: #666666;
+            font-size: 14px;
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #ffd700, #ff6b35);
+            color: #000;
+            padding: 20px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .floating-cta:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.7);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .floating-cta {
+                bottom: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">🐕</div>
+                <div class="brand-name">KAJA TWEAKS</div>
+            </div>
+            <nav class="nav-links">
+                <a href="#products">Products</a>
+                <a href="#features">Features</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>🐕 ULTIMATE PC OPTIMIZER</h1>
+        <p class="hero-subtitle">Maksimoi Suorituskyky • Minimoi Viive • Dominoi Pelejä</p>
+        <div class="hero-features">
+            <div class="hero-feature"><strong>0-5ms</strong> Ping</div>
+            <div class="hero-feature"><strong>+150 FPS</strong> Boost</div>
+            <div class="hero-feature"><strong>10,000+</strong> Käyttäjää</div>
+            <div class="hero-feature"><strong>⚡</strong> Instant Results</div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2 class="section-title">🎯 Valitse Lisenssisi</h2>
+        <div class="products-grid">
+            <!-- Basic -->
+            <div class="product-card basic">
+                <div class="product-tier">
+                    <div class="tier-emoji">🥉</div>
+                    <div class="tier-name">BASIC</div>
+                </div>
+                <div class="product-price">
+                    €9.99
+                    <span class="price-period">/ lifetime</span>
+                </div>
+                <p class="product-description">
+                    Aloittelijoille - Keskeiset optimoinnit ja perustoiminnot PC:n suorituskyvyn parantamiseen.
+                </p>
+                <ul class="product-features">
+                    <li>Basic Network Optimization (-10ms)</li>
+                    <li>Kaja Basic Power Plan</li>
+                    <li>Basic System Tweaks</li>
+                    <li>System Cleanup</li>
+                    <li>Real-time Monitoring</li>
+                    <li>Discord Support</li>
+                </ul>
+                <button class="buy-button" onclick="purchase('basic')">🐕 Osta Basic</button>
+            </div>
+
+            <!-- Pro -->
+            <div class="product-card pro">
+                <div class="popular-badge">⭐ SUOSITUIN</div>
+                <div class="product-tier">
+                    <div class="tier-emoji">🥈</div>
+                    <div class="tier-name">PRO</div>
+                </div>
+                <div class="product-price">
+                    €24.99
+                    <span class="price-period">/ lifetime</span>
+                </div>
+                <p class="product-description">
+                    Pelaajille - Kaikki Basic-ominaisuudet + pelioptimoinnit ja edistyneet työkalut.
+                </p>
+                <ul class="product-features">
+                    <li>Pro Network Optimization (-30ms)</li>
+                    <li>Kaja Pro Power Plan</li>
+                    <li>Game-Specific Optimization (3 peliä)</li>
+                    <li>Pro FPS Booster (+60 FPS)</li>
+                    <li>Advanced System Tweaks</li>
+                    <li>Registry Optimization</li>
+                    <li>Pro Debloating</li>
+                    <li>Performance Maximizer</li>
+                    <li>Priority Discord Support</li>
+                </ul>
+                <button class="buy-button" onclick="purchase('pro')">🐕 Osta Pro</button>
+            </div>
+
+            <!-- Ultimate -->
+            <div class="product-card ultimate">
+                <div class="product-tier">
+                    <div class="tier-emoji">🥇</div>
+                    <div class="tier-name">ULTIMATE</div>
+                </div>
+                <div class="product-price">
+                    €49.99
+                    <span class="price-period">/ lifetime</span>
+                </div>
+                <p class="product-description">
+                    Ammattilaisille - KAIKKI ominaisuudet + äärimmäiset optimoinnit ja nolla viive.
+                </p>
+                <ul class="product-features">
+                    <li>Ultimate Network (0-5ms ZERO PING)</li>
+                    <li>Kaja Ultimate Power Plan</li>
+                    <li>All Games Optimization</li>
+                    <li>Master FPS Mode (+150 FPS)</li>
+                    <li>Extreme System Tweaks</li>
+                    <li>Deep Debloating (10GB freed)</li>
+                    <li>Ultimate Services Optimization</li>
+                    <li>Maximum Performance Mode</li>
+                    <li>Deep System Cleanup</li>
+                    <li>Extreme Mode Activation</li>
+                    <li>All Future Updates FREE</li>
+                    <li>VIP Discord Support</li>
+                </ul>
+                <button class="buy-button" onclick="purchase('ultimate')">⚡ Osta Ultimate</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <h2 class="section-title">⚡ Miksi Kaja Tweaks?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🚀</div>
+                <h3 class="feature-title">Instant Results</h3>
+                <p class="feature-desc">Näe parannus heti aktivoinnin jälkeen. Ei odottelua.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🔒</div>
+                <h3 class="feature-title">100% Turvallinen</h3>
+                <p class="feature-desc">Kryptografisesti allekirjoitetut avaimet. Anti-crack suojaus.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎮</div>
+                <h3 class="feature-title">Gaming Focus</h3>
+                <p class="feature-desc">Optimoitu pelaajille. FPS boost, ping reduction, zero lag.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💎</div>
+                <h3 class="feature-title">Premium Quality</h3>
+                <p class="feature-desc">Ammattitason optimoinnit. Ei kompromisseja.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">💬 Mitä Käyttäjät Sanovat</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Fortnite FPS nousi 60:stä 140:een! Ping putosi 15ms. Paras 25€ mitä olen ikinä käyttänyt."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">🎮</div>
+                    <div class="author-info">
+                        <div class="author-name">Mikko K.</div>
+                        <div class="author-tier">🥈 PRO User</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Ultimate mode on INSANE! 5ms ping CoD:ssa, FPS yli 200. Voitan nyt paljon enemmän pelejä!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">⚡</div>
+                    <div class="author-info">
+                        <div class="author-name">Janne P.</div>
+                        <div class="author-tier">🥇 ULTIMATE User</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">
+                    "Helppo käyttää, toimii heti. PC käynnistyy nyt 30 sekunnissa. Suosittelen!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">🐕</div>
+                    <div class="author-info">
+                        <div class="author-name">Laura M.</div>
+                        <div class="author-tier">🥉 BASIC User</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">🐕</div>
+            <div class="footer-brand">KAJA TWEAKS</div>
+            <p class="footer-tagline">Powered by Beagle Technology</p>
+            <div class="footer-links">
+                <a href="#products">Products</a>
+                <a href="#features">Features</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="mailto:support@kajatweaks.com">Support</a>
+                <a href="#">Discord</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+            <p class="copyright">© 2024 Kaja Tweaks. All rights reserved. 🐕</p>
+        </div>
+    </footer>
+
+    <!-- Floating CTA -->
+    <a href="#products" class="floating-cta">
+        🐕 Osta Nyt!
+    </a>
+
+    <script>
+        function purchase(tier) {
+            const tierNames = {
+                basic: 'BASIC',
+                pro: 'PRO',
+                ultimate: 'ULTIMATE'
+            };
+            
+            const tierEmojis = {
+                basic: '🥉',
+                pro: '🥈',
+                ultimate: '🥇'
+            };
+            
+            const prices = {
+                basic: '€9.99',
+                pro: '€24.99',
+                ultimate: '€49.99'
+            };
+            
+            alert(`${tierEmojis[tier]} Olet ostamassa Kaja Tweaks ${tierNames[tier]}\n\nHinta: ${prices[tier]}\n\n✅ Saat lisenssiavaimen sähköpostiisi\n🐕 Lataa ohjelma ja aktivoi avaimellasi\n⚡ Nauti maksimoidusta suorituskyvystä!\n\n[Tämä on demo - oikea maksu tulisi tähän]`);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
